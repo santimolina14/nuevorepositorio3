@@ -1,0 +1,81 @@
+
+TextWindow.WriteLine("Santiago Molina - 4to. Bachillerato")
+
+GraphicsWindow.Title = "Calculadora Completa"
+GraphicsWindow.Width = 260
+GraphicsWindow.Height = 380
+
+
+display = Controls.AddTextBox(20, 20)
+Controls.SetSize(display, 215, 35)
+
+num = 1
+y = 70
+For row = 1 To 3
+  x = 20
+  For col = 1 To 3
+    btn = Controls.AddButton(num, x, y)
+    Controls.SetSize(btn, 50, 45)
+    x = x + 60
+    num = num + 1
+  EndFor
+  y = y + 55
+EndFor
+
+' 3. BOTONES DE OPERACIÓN Y EXTRAS (Tu diseño original)
+btn0 = Controls.AddButton("0", 20, 235)
+Controls.SetSize(btn0, 110, 45)
+
+btnDiv = Controls.AddButton("/", 140, 235)
+Controls.SetSize(btnDiv, 40, 45)
+
+btnSuma = Controls.AddButton("+", 200, 70)
+btnResta = Controls.AddButton("-", 200, 125)
+btnMulti = Controls.AddButton("*", 200, 180)
+btnIgual = Controls.AddButton("=", 200, 235) ' El igual a la derecha
+
+Controls.SetSize(btnSuma, 40, 45)
+Controls.SetSize(btnResta, 40, 45)
+Controls.SetSize(btnMulti, 40, 45)
+Controls.SetSize(btnIgual, 40, 45)
+
+btnClear = Controls.AddButton("C (Limpiar)", 20, 295)
+Controls.SetSize(btnClear, 220, 45)
+
+'
+Controls.ButtonClicked = AlHacerClic
+
+Sub AlHacerClic
+  bot = Controls.LastClickedButton
+  txt = Controls.GetButtonCaption(bot)
+  
+
+  If (txt = "0" Or (txt >= "1" And txt <= "9")) Then
+    actual = Controls.GetTextBoxText(display)
+    Controls.SetTextBoxText(display, actual + txt)
+    
+
+  ElseIf (txt = "+" Or txt = "-" Or txt = "*" Or txt = "/") Then
+    n1 = Controls.GetTextBoxText(display)
+    op = txt
+    Controls.SetTextBoxText(display, "")
+    
+
+  ElseIf (txt = "C (Limpiar)") Then
+    Controls.SetTextBoxText(display, "")
+    
+  ' 
+  ElseIf (txt = "=") Then
+    n2 = Controls.GetTextBoxText(display)
+    If (op = "+") Then
+      res = n1 + n2
+    ElseIf (op = "-") Then
+      res = n1 - n2
+    ElseIf (op = "*") Then
+      res = n1 * n2
+    ElseIf (op = "/") Then
+      res = n1 / n2
+    EndIf
+    Controls.SetTextBoxText(display, res)
+  EndIf
+EndSub
